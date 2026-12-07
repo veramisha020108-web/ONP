@@ -1,0 +1,145 @@
+
+def podziel(wej):
+    lista = []
+    i = 0
+    while i < len(wej):
+        znak = wej[i]
+        if znak == " " or znak == "\t":
+            i += 1
+        elif znak in "0123456789.":
+            licz = ""
+            krop = 0
+            while i < len(wej) and wej[i] in "0123456789.":
+                if wej[i] == ".":
+                    krop += 1
+                if krop > 1:
+                    print("Blad liczby")
+                    return None
+                licz += wej[i]
+                i += 1
+            if licz == ".":
+                print("Blad liczby")
+                return None
+            lista.append(licz)
+        elif znak in "+-*/()":
+            lista.append(znak)
+            i += 1
+        else:
+            print("Niedozwolony znak:", znak)
+            return None
+    return lista
+
+def na_onp(lista):
+    wynik = []
+    stos = []
+    pri = {"+": 1, "-": 1, "*": 2, "/": 2, "u-": 3}
+    ocz = True
+    for znak in lista:
+        if znak[0] in "0123456789.":
+            if not ocz:
+                print("Brakuje operatora")
+                return None
+            wynik.append(znak)
+            ocz = False
+        elif znak == "(":
+            if not ocz:
+                print("Blad nawiasow")
+                return None
+            stos.append(znak)
+        elif znak == ")":
+            if ocz:
+                print("Blad wyrazenia")
+                return None
+            while len(stos) > 0 and stos[-1] != "(":
+                wynik.append(stos[-1])
+                del stos[-1]
+            if len(stos) == 0:
+                print("Brakuje nawiasu otwierajacego")
+                return None
+            del stos[-1]
+            ocz = False
+        else:
+            if ocz:
+                if znak == "-":
+                    znak = "u-"
+                    stos.append(znak)
+                else:
+                    print("Blad operatora")
+                    return None
+            else:
+                while len(stos) > 0 and stos[-1] != "(":
+                    if pri[stos[-1]] >= pri[znak]:
+                        wynik.append(stos[-1])
+                        del stos[-1]
+                    else:
+                        break
+                stos.append(znak)
+            ocz = True
+    if ocz:
+        print("Niepoprawne wyrazenie")
+        return None
+    while len(stos) > 0:
+        if stos[-1] == "(":
+            print("Brakuje nawiasu zamykajacego")
+            return None
+        wynik.append(stos[-1])
+        del stos[-1]
+    return wynik
+
+def oblicz(lista):
+    stos = []
+    for znak in lista:
+        if znak not in ["+", "-", "*", "/", "u-"]:
+            stos.append(float(znak))
+        elif znak == "u-":
+            if len(stos) < 1:
+                print("Blad wyrazenia")
+                return None
+            a = stos[-1]
+            del stos[-1]
+            stos.append(-a)
+        else:
+            if len(stos) < 2:
+                print("Blad wyrazenia")
+                return None
+            b = stos[-1]
+            del stos[-1]
+            a = stos[-1]
+            del stos[-1]
+            if znak == "+":
+                wyn = a + b
+            elif znak == "-":
+                wyn = a - b
+            elif znak == "*":
+                wyn = a * b
+            elif znak == "/":
+                if b == 0:
+                    print("Dzielenie przez zero!")
+                    return None
+                wyn = a / b
+            stos.append(wyn)
+    if len(stos) != 1:
+        print("Blad wyrazenia")
+        return None
+    return stos[-1]
+
+def main():
+    wej = input("Podaj wyrazenie: ")
+    lista = podziel(wej)
+    if lista == None:
+        return
+    onp = na_onp(lista)
+    if onp == None:
+        return
+    wyn = oblicz(onp)
+    if wyn == None:
+        return
+    pokaz = []
+    for znak in onp:
+        pokaz.append(znak)
+    print("Postac ONP:", " ".join(pokaz))
+    if wyn == int(wyn):
+        wyn = int(wyn)
+    print("Wynik:", wyn)
+
+main()
