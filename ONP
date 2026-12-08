@@ -1,4 +1,3 @@
-
 def podziel(wej):
     lista = []
     i = 0
@@ -13,12 +12,12 @@ def podziel(wej):
                 if wej[i] == ".":
                     krop += 1
                 if krop > 1:
-                    print("Blad liczby")
+                    print("Błąd liczby")
                     return None
                 licz += wej[i]
                 i += 1
             if licz == ".":
-                print("Blad liczby")
+                print("Błąd liczby")
                 return None
             lista.append(licz)
         elif znak in "+-*/()":
@@ -43,18 +42,18 @@ def na_onp(lista):
             ocz = False
         elif znak == "(":
             if not ocz:
-                print("Blad nawiasow")
+                print("Błąd nawiasow")
                 return None
             stos.append(znak)
         elif znak == ")":
             if ocz:
-                print("Blad wyrazenia")
+                print("Błąd wyrażenia")
                 return None
             while len(stos) > 0 and stos[-1] != "(":
                 wynik.append(stos[-1])
                 del stos[-1]
             if len(stos) == 0:
-                print("Brakuje nawiasu otwierajacego")
+                print("Brakuje nawiasu otwierającego")
                 return None
             del stos[-1]
             ocz = False
@@ -64,7 +63,7 @@ def na_onp(lista):
                     znak = "u-"
                     stos.append(znak)
                 else:
-                    print("Blad operatora")
+                    print("Błąd operatora")
                     return None
             else:
                 while len(stos) > 0 and stos[-1] != "(":
@@ -76,11 +75,11 @@ def na_onp(lista):
                 stos.append(znak)
             ocz = True
     if ocz:
-        print("Niepoprawne wyrazenie")
+        print("Niepoprawne wyrażenie")
         return None
     while len(stos) > 0:
         if stos[-1] == "(":
-            print("Brakuje nawiasu zamykajacego")
+            print("Brakuje nawiasu zamykającego")
             return None
         wynik.append(stos[-1])
         del stos[-1]
@@ -93,14 +92,14 @@ def oblicz(lista):
             stos.append(float(znak))
         elif znak == "u-":
             if len(stos) < 1:
-                print("Blad wyrazenia")
+                print("Błąd wyraąenia")
                 return None
             a = stos[-1]
             del stos[-1]
             stos.append(-a)
         else:
             if len(stos) < 2:
-                print("Blad wyrazenia")
+                print("Błąd wyrażenia")
                 return None
             b = stos[-1]
             del stos[-1]
@@ -119,7 +118,7 @@ def oblicz(lista):
                 wyn = a / b
             stos.append(wyn)
     if len(stos) != 1:
-        print("Blad wyrazenia")
+        print("Błąd wyrażenia")
         return None
     return stos[-1]
 
@@ -137,7 +136,7 @@ def main():
     pokaz = []
     for znak in onp:
         pokaz.append(znak)
-    print("Postac ONP:", " ".join(pokaz))
+    print("Postać ONP:", " ".join(pokaz))
     if wyn == int(wyn):
         wyn = int(wyn)
     print("Wynik:", wyn)
