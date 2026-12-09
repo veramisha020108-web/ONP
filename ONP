@@ -92,7 +92,7 @@ def oblicz(lista):
             stos.append(float(znak))
         elif znak == "u-":
             if len(stos) < 1:
-                print("Błąd wyraąenia")
+                print("Błąd wyrażenia")
                 return None
             a = stos[-1]
             del stos[-1]
