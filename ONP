@@ -136,7 +136,7 @@ def main():
     pokaz = []
     for znak in onp:
         pokaz.append(znak)
-    print("Postać ONP:", " ".join(pokaz))
+    print("Postać ONP:", pokaz)
     if wyn == int(wyn):
         wyn = int(wyn)
     print("Wynik:", wyn)
