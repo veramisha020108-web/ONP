@@ -42,7 +42,7 @@ def na_onp(lista):
             ocz = False
         elif znak == "(":
             if not ocz:
-                print("Błąd nawiasow")
+                print("Błąd nawiasów")
                 return None
             stos.append(znak)
         elif znak == ")":
